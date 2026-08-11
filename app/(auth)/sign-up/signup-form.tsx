@@ -1,0 +1,346 @@
+'use client'
+
+import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
+import { useActionState } from 'react'
+
+import { Button } from '@/components/ui/button'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { signUp } from '@/lib/actions/user.actions'
+import { signUpDefaultValues } from '@/lib/constants'
+
+function SignUpButton({ pending }: { pending: boolean }) {
+  return (
+    <Button
+      disabled={pending}
+      className="w-full h-11 rounded-xl"
+      type="submit"
+    >
+      {pending ? 'Submitting...' : 'Sign Up'}
+    </Button>
+  )
+}
+
+export default function SignUpForm() {
+  const searchParams = useSearchParams()
+  const callbackUrl = searchParams.get('callbackUrl') || '/'
+
+  const [state, action, pending] = useActionState(signUp, {
+    success: false,
+    message: '',
+  })
+
+  return (
+    <form action={action}>
+      <input type="hidden" name="callbackUrl" value={callbackUrl} />
+
+      <div className="space-y-6">
+        <div className="space-y-2">
+          <Label>Name</Label>
+          <Input
+            name="name"
+            defaultValue={signUpDefaultValues.name}
+            className="h-11 rounded-xl"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <Label>Email</Label>
+          <Input
+            name="email"
+            type="email"
+            defaultValue={signUpDefaultValues.email}
+            className="h-11 rounded-xl"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <Label>Password</Label>
+          <Input
+            name="password"
+            type="password"
+            defaultValue={signUpDefaultValues.password}
+            className="h-11 rounded-xl"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <Label>Confirm Password</Label>
+          <Input
+            name="confirmPassword"
+            type="password"
+            defaultValue={signUpDefaultValues.confirmPassword}
+            className="h-11 rounded-xl"
+          />
+        </div>
+
+        <SignUpButton pending={pending} />
+
+        {!state.success && state.message && (
+          <p className="text-red-500 text-sm text-center">
+            {state.message}
+          </p>
+        )}
+
+        <div className="text-center text-sm">
+          Already have an account?{' '}
+          <Link href={`/sign-in?callbackUrl=${callbackUrl}`}>
+            Sign In
+          </Link>
+        </div>
+      </div>
+    </form>
+  )
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 'use client'
+
+// import Link from 'next/link'
+// import { useSearchParams } from 'next/navigation'
+// import { useFormState, useFormStatus } from 'react-dom'
+
+// import { Button } from '@/components/ui/button'
+// import { Input } from '@/components/ui/input'
+// import { Label } from '@/components/ui/label'
+// import { signUp } from '@/lib/actions/user.actions'
+// import { signUpDefaultValues } from '@/lib/constants'
+
+// function SignUpButton() {
+//   const { pending } = useFormStatus()
+
+//   return (
+//     <Button
+//       disabled={pending}
+//       className="w-full h-11 rounded-xl"
+//       variant="default"
+//       type="submit"
+//     >
+//       {pending ? 'Submitting...' : 'Sign Up'}
+//     </Button>
+//   )
+// }
+
+// export default function SignUpForm() {
+//   const [data, action] = useFormState(signUp, {
+//     success: false,
+//     message: '',
+//   })
+
+//   const searchParams = useSearchParams()
+//   const callbackUrl = searchParams.get('callbackUrl') || '/'
+
+//   return (
+//     <form action={action}>
+//       <input
+//         type="hidden"
+//         name="callbackUrl"
+//         value={callbackUrl}
+//       />
+
+//       <div className="space-y-6">
+//         <div className="space-y-2">
+//           <Label htmlFor="name">Name</Label>
+
+//           <Input
+//             id="name"
+//             name="name"
+//             placeholder="Teddy Jorrym"
+//             required
+//             type="text"
+//             defaultValue={signUpDefaultValues.name}
+//             className="h-11 rounded-xl"
+//           />
+//         </div>
+
+//         <div className="space-y-2">
+//           <Label htmlFor="email">Email</Label>
+
+//           <Input
+//             id="email"
+//             name="email"
+//             placeholder="john@example.com"
+//             required
+//             type="email"
+//             defaultValue={signUpDefaultValues.email}
+//             className="h-11 rounded-xl"
+//           />
+//         </div>
+
+//         <div className="space-y-2">
+//           <Label htmlFor="password">Password</Label>
+
+//           <Input
+//             id="password"
+//             name="password"
+//             required
+//             type="password"
+//             defaultValue={signUpDefaultValues.password}
+//             className="h-11 rounded-xl"
+//           />
+//         </div>
+
+//         <div className="space-y-2">
+//           <Label htmlFor="confirmPassword">
+//             Confirm Password
+//           </Label>
+
+//           <Input
+//             id="confirmPassword"
+//             name="confirmPassword"
+//             required
+//             type="password"
+//             defaultValue={
+//               signUpDefaultValues.confirmPassword
+//             }
+//             className="h-11 rounded-xl"
+//           />
+//         </div>
+
+//         <div>
+//           <SignUpButton />
+//         </div>
+
+//         {!data.success && data.message && (
+//           <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-center text-sm text-red-500">
+//             {data.message}
+//           </div>
+//         )}
+
+//         <div className="text-center text-sm text-muted-foreground">
+//           Already have an account?{' '}
+//           <Link
+//             target="_self"
+//             className="font-medium text-primary hover:underline"
+//             href={`/sign-in?callbackUrl=${callbackUrl}`}
+//           >
+//             Sign In
+//           </Link>
+//         </div>
+//       </div>
+//     </form>
+//   )
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// 'use client'
+// import Link from 'next/link'
+// import { useSearchParams } from 'next/navigation'
+// import { useFormState, useFormStatus } from 'react-dom'
+
+// import { Button } from '@/components/ui/button'
+// import { Input } from '@/components/ui/input'
+// import { Label } from '@/components/ui/label'
+// import { signUp } from '@/lib/actions/user.actions'
+// import { signUpDefaultValues } from '@/lib/constants'
+
+// export default function SignUpForm() {
+//   const [data, action] = useFormState(signUp, {
+//     success: false,
+//     message: '',
+//   })
+//   const searchParams = useSearchParams()
+//   const callbackUrl = searchParams.get('callbackUrl') || '/'
+
+//   const SignUpButton = () => {
+//     const { pending } = useFormStatus()
+//     return (
+//       <Button disabled={pending} className="w-full" variant="default">
+//         {pending ? 'Submitting...' : 'Sign Up'}
+//       </Button>
+//     )
+//   }
+
+//   return (
+//     <form action={action}>
+//       <input type="hidden" name="callbackUrl" value={callbackUrl} />
+//       <div className="space-y-6">
+//         <div>
+//           <Label htmlFor="name">Name</Label>
+//           <Input
+//             id="name"
+//             name="name"
+//             placeholder="John Doe"
+//             required
+//             type="text"
+//             defaultValue={signUpDefaultValues.name}
+//           />
+//         </div>
+//         <div>
+//           <Label htmlFor="email">Email</Label>
+//           <Input
+//             id="email"
+//             name="email"
+//             placeholder="john@example.com"
+//             required
+//             type="email"
+//             defaultValue={signUpDefaultValues.email}
+//           />
+//         </div>
+//         <div>
+//           <Label htmlFor="password">Password</Label>
+//           <Input
+//             id="password"
+//             name="password"
+//             required
+//             type="password"
+//             defaultValue={signUpDefaultValues.password}
+//           />
+//         </div>
+//         <div>
+//           <Label htmlFor="confirmPassword">Confirm Password</Label>
+//           <Input
+//             id="confirmPassword"
+//             name="confirmPassword"
+//             required
+//             type="password"
+//             defaultValue={signUpDefaultValues.confirmPassword}
+//           />
+//         </div>
+//         <div>
+//           <SignUpButton />
+//         </div>
+
+//         {!data.success && (
+//           <div className="text-center text-destructive">{data.message}</div>
+//         )}
+//         <div className="text-sm text-center text-muted-foreground">
+//           Already have an account?{' '}
+//           <Link
+//             target="_self"
+//             className="link"
+//             href={`/sign-in?callbackUrl=${callbackUrl}`}
+//           >
+//             Sign In
+//           </Link>
+//         </div>
+//       </div>
+//     </form>
+//   )
+// }
