@@ -1,16 +1,13 @@
 import { cwd } from 'node:process'
 import { loadEnvConfig } from '@next/env'
+import { defineConfig } from 'drizzle-kit'
 
 loadEnvConfig(cwd())
 
-import { defineConfig } from 'drizzle-kit'
-
-// ✅ Support both env variables
-const connectionString =
-  process.env.DATABASE_URL || process.env.POSTGRES_URL
+const connectionString = process.env.DATABASE_URL
 
 if (!connectionString) {
-  throw new Error('No database connection string found')
+  throw new Error('DATABASE_URL is not defined')
 }
 
 export default defineConfig({
@@ -21,6 +18,36 @@ export default defineConfig({
     url: connectionString,
   },
 })
+
+
+
+
+
+
+
+// import { cwd } from 'node:process'
+// import { loadEnvConfig } from '@next/env'
+
+// loadEnvConfig(cwd())
+
+// import { defineConfig } from 'drizzle-kit'
+
+// // ✅ Support both env variables
+// const connectionString =
+//   process.env.DATABASE_URL || process.env.POSTGRES_URL
+
+// if (!connectionString) {
+//   throw new Error('No database connection string found')
+// }
+
+// export default defineConfig({
+//   dialect: 'postgresql',
+//   schema: './db/schema.ts',
+//   out: './drizzle',
+//   dbCredentials: {
+//     url: connectionString,
+//   },
+// })
 
 
 
